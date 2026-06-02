@@ -8,16 +8,18 @@ Personal, loosely-maintained collection of visualization helpers — mostly for 
 
 ## Structure
 
-- `palette/palette.py` — the only Python module. Defines three palettes as plain module-level constants (hex, RGB, and CIELAB tuples for each): `MAIN_COLORS`, `PURPLES`, `BLUES`. There is no package (`__init__.py`), no installer, and no tests. Consumers `import` it directly by path.
+- `palette/palette.py` — the only Python module. Defines color sets as plain module-level constants. Most are palettes given as three parallel lists (hex, RGB, and CIELAB tuples for each): `MAIN_COLORS`, `PURPLES`, `GRAYS`, `ORANGE_YELLOWS`. `ONE_COLOR` is a single color given as scalars (`ONE_COLOR`, `ONE_COLOR_RGB`, `ONE_COLOR_LAB`) rather than lists. There is no package (`__init__.py`), no installer, and no tests. Consumers `import` it directly by path.
 - `palette/palplots/` — PNG previews referenced by `palette/README.md`.
 - `local/colors/<character>/` — per-character color-extraction workspaces. Each contains source artwork (`.webp`), cropped feature swatches (`hair.png`, `eye.png`, etc.), and an `extract.ipynb` notebook that samples colors from those images. `local/colors/lab_conversions.ipynb` and `pallete_visualization.ipynb` are the top-level notebooks that consolidate sampled colors into LAB space and render the palette plots. `local/` is gitignored — treat it as scratch / not part of the published surface.
 
 ## Design constraint behind the palette
 
-The palettes in `palette/palette.py` are sampled in CIELAB with deliberately spaced L (lightness) values so they remain distinguishable in grayscale and for color-vision deficiencies:
+The colors in `palette/palette.py` are sampled in CIELAB with values rounded to the nearest 5, and each color within a set is given a distinct L (lightness) value so they remain distinguishable in grayscale and for color-vision deficiencies:
 
-- `MAIN_COLORS`: L = 55, 50, 45, 40 (Purple, Blue, Red, Green)
-- `PURPLES`: L = 85, 55, 35
-- `BLUES`: L = 85, 75, 50
+- `ONE_COLOR`: L = 50
+- `MAIN_COLORS`: L = 60, 45, 40, 75, 35, 85 (Purple, Red, Blue, Orange, Green, Light blue)
+- `PURPLES`: L = 50, 60, 75
+- `GRAYS`: L = 45, 70
+- `ORANGE_YELLOWS`: L = 65, 75, 85, 90, 95
 
-When adding or modifying colors, preserve the L-value spacing — the three parallel lists (`*`, `*_RGB`, `*_LAB`) must stay index-aligned and consistent.
+When adding or modifying colors, keep L values distinct within a set and round to the nearest 5 — the three parallel lists (`*`, `*_RGB`, `*_LAB`) must stay index-aligned and consistent.
