@@ -14,13 +14,13 @@ The primary set, used most often. The L value of each color is: 60 (Purple), 45 
 
 # Color variations
 
-Additional sets in purples, oranges, and grays.
+Additional sets in purple-pinks, oranges, and grays.
 
-## Purples
+## Purple & pinks
 
-A more continuous-looking set. The L values are: 50, 60, 75.
+A more continuous-looking set. The L values are: 50, 60, 75, 80.
 
-![purples palette](palplots/purples.png)
+![purple and pinks palette](palplots/purple_pinks.png)
 
 ## Orange & yellows
 
