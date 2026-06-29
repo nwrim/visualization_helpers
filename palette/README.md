@@ -8,13 +8,13 @@ The default color for cases that call for a single color, such as my website. It
 
 # Main colors
 
-The primary set, used most often. The L value of each color is: 60 (Purple), 45 (Red), 40 (Blue), 75 (Orange), 35 (Green), 85 (Light blue).
+The primary set, used most often. The L value of each color is: 60 (Purple), 50 (Red), 40 (Blue), 75 (Orange), 35 (Green), 85 (Light blue).
 
 ![main palette](palplots/main.png)
 
 # Color variations
 
-Additional sets in purple-pinks, oranges, and grays.
+Additional sets in purple-pinks, oranges, red-browns, and grays.
 
 ## Purple & pinks
 
@@ -27,6 +27,12 @@ A more continuous-looking set. The L values are: 50, 60, 75, 80.
 A warmer continuous-looking set. The L values are: 65, 75, 85, 90, 95.
 
 ![orange and yellows palette](palplots/orange_yellows.png)
+
+## Red & browns
+
+A dark-to-light red set sharing the main red. The L values are: 20, 50.
+
+![red and browns palette](palplots/red_browns.png)
 
 ## Grays
 
