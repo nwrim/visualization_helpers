@@ -1,41 +1,50 @@
-This folder holds the color palette I use across my projects. The colors were sampled in CIELAB space, with values rounded to the nearest 5 and a distinct L value assigned to each color within a set. The intent is to keep the colors distinguishable when viewed in grayscale or by people with color-vision deficiencies.
+This folder holds the color palette I use across my projects. It has five categorical colors (lavender, forest, apricot, raspberry, midnight), each checked for distinguishability in grayscale and for people with color-vision deficiencies. The palette was checked with simulated deuteranopia, protanopia and tritanopia using the [`coloraide`](https://facelessuser.github.io/coloraide/) package, with help from Claude Opus 5.5.
 
-# One color
+# Colors
 
-The default color for cases that call for a single color, such as my website. Its L value is 50.
+In `palette.py`, look colors up by name with `COLORS['forest']`, or use the ordered list `COLOR_LIST` (hex strings). Use these for bars and other categorical marks.
 
-![one palette](palplots/one.png)
+| name | hex | L* | contrast vs white |
+|---|---|---|---|
+| lavender | `#a27bbb` | 57.5 | 3.45 |
+| forest | `#33562a` | 33.0 | 8.38 |
+| apricot | `#f79747` | 71.1 | 2.22 |
+| raspberry | `#b74275` | 46.0 | 5.19 |
+| midnight | `#052349` | 13.9 | 15.64 |
 
-# Main colors
+![colors views](figures/colors_views.png)
 
-The primary set, used most often. The L value of each color is: 60 (Purple), 50 (Red), 40 (Blue), 75 (Orange), 35 (Green), 85 (Light blue).
+## Notes
 
-![main palette](palplots/main.png)
+- **The palette is designed for white backgrounds.** All the contrast values above are against white, and the dark colors (midnight, forest) would nearly disappear on a dark background.
+- **Apricot has low contrast against white (2.22:1).** That is below the 3:1 commonly recommended for graphical marks (WCAG 1.4.11). Filled areas such as bars are still easy to see, but thin lines, small markers and bar edges are faint. Use thicker lines, or a darker outline on bars. Lavender (3.45:1) is just above the threshold.
+- **Forest and midnight are the closest pair under tritanopia** (CIEDE2000 14.0; every other pair is at least 17.9). They become two dark teals that differ mainly in lightness. If you need both in the same plot, add direct labels or different markers / line styles.
 
-# Color variations
+# Tones for layered plots
 
-Additional sets in purple-pinks, oranges, red-browns, and grays.
+`TONES` in `palette.py` gives each category, looked up by name (`TONES['forest']['line']`), four colors:
 
-## Purple & pinks
+- `line`: lines, boxes, whiskers. The same as the `COLORS` entry.
+- `points`: a lighter tone for raw data points.
+- `band`: for CI bands, meant to be **drawn at `alpha=BAND_ALPHA` (0.4)**. Over a white background it looks exactly like `band_fill`, but where two bands overlap they blend instead of one hiding the other.
+- `band_fill`: the same pale tone as an opaque color (`alpha=1`). Use it when nothing overlaps or when you don't want transparency (e.g. raincloud/violin bodies, vector exports).
 
-A more continuous-looking set. The L values are: 50, 60, 75, 80.
+```python
+ax.fill_between(x, lo, hi, color=TONES['forest']['band'], alpha=BAND_ALPHA)  # transparent
+ax.fill_between(x, lo, hi, color=TONES['forest']['band_fill'])                # opaque
+```
 
-![purple and pinks palette](palplots/purple_pinks.png)
+The bands are all very pale, so they are not meant to be told apart on their own; read each band by the line drawn on top of it.
 
-## Orange & yellows
+![tones](figures/tones.png)
 
-A warmer continuous-looking set. The L values are: 65, 75, 85, 90, 95.
+The same plots under color-vision-deficiency simulations and in grayscale:
 
-![orange and yellows palette](palplots/orange_yellows.png)
+![tones views](figures/tones_views.png)
 
-## Red & browns
+# Scripts
 
-A dark-to-light red set sharing the main red. The L values are: 20, 50.
+Requirements: `pip install coloraide matplotlib numpy`. Run them from this folder. `palette_check.py` also imports `raincloud.py` from the sibling `raincloud/` folder.
 
-![red and browns palette](palplots/red_browns.png)
-
-## Grays
-
-A pair of neutral grays. The L values are: 45, 70.
-
-![grays palette](palplots/grays.png)
+- `palette_check.py` prints lightness, contrast against white, pairwise CIEDE2000 distances under normal vision and each CVD simulation (weakest pair first), and the most distinguishable subsets of 2–4 colors. It also renders all three figures above into `figures/`. The current report is saved in `palette_check.out` (`python palette_check.py > palette_check.out`).
+- `generate_tones.py` derives `TONES` from `COLORS` and prints it so it can be pasted into `palette.py`. Run it only when a color changes.

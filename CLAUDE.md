@@ -8,19 +8,13 @@ Personal, loosely-maintained collection of visualization helpers — mostly for 
 
 ## Structure
 
-- `palette/palette.py` — the only Python module. Defines color sets as plain module-level constants. Most are palettes given as three parallel lists (hex, RGB, and CIELAB tuples for each): `MAIN_COLORS`, `PURPLE_PINKS`, `ORANGE_YELLOWS`, `RED_BROWNS`, `GRAYS`. `ONE_COLOR` is a single color given as scalars (`ONE_COLOR`, `ONE_COLOR_RGB`, `ONE_COLOR_LAB`) rather than lists. There is no package (`__init__.py`), no installer, and no tests. Consumers `import` it directly by path.
-- `palette/palplots/` — PNG previews referenced by `palette/README.md`.
+- `palette/palette.py` — plain module-level constants, no dependencies: `COLORS` (name → hex for the 5 colors: lavender, forest, apricot, raspberry, midnight; the single source of truth), `COLOR_LIST` (ordered hex list computed from `COLORS`), `BAND_ALPHA`, and `TONES` (dict keyed by the `COLORS` names; each value has `line` (= the `COLORS` entry), `points`, `band` (drawn at `BAND_ALPHA`), `band_fill` (the same tone, opaque) for line + CI + raw-point plots). There is no package (`__init__.py`), no installer, and no tests. Consumers `import` it directly by path.
+- `palette/palette_check.py`, `palette/generate_tones.py` — scripts (need `coloraide`, `matplotlib`, `numpy`; the `visualization_helpers` conda env has them). They import from `palette.py`, so run them from `palette/`. `generate_tones.py` generates `TONES` (paste its output into `palette.py`); `palette_check.py` reports CVD/grayscale distances and the best 2–4-color subsets for `COLORS`, and writes all figures (PNG only) to `palette/figures/`. Its report is saved in `palette/palette_check.out`.
+- `palette/figures/` — generated figures referenced by `palette/README.md`.
 - `local/colors/<character>/` — per-character color-extraction workspaces. Each contains source artwork (`.webp`), cropped feature swatches (`hair.png`, `eye.png`, etc.), and an `extract.ipynb` notebook that samples colors from those images. `local/colors/lab_conversions.ipynb` and `pallete_visualization.ipynb` are the top-level notebooks that consolidate sampled colors into LAB space and render the palette plots. `local/` is gitignored — treat it as scratch / not part of the published surface.
 
 ## Design constraint behind the palette
 
-The colors in `palette/palette.py` are sampled in CIELAB with values rounded to the nearest 5, and each color within a set is given a distinct L (lightness) value so they remain distinguishable in grayscale and for color-vision deficiencies:
+Each color in `COLORS` has a distinct CIELAB L* (about 57.5, 33, 71, 46, 14) so the colors stay distinguishable in grayscale and for color-vision deficiencies. Values are not rounded to a grid; instead the palette is validated with `palette_check.py`, which reports pairwise CIEDE2000 distances under normal vision and simulated deutan/protan/tritan vision.
 
-- `ONE_COLOR`: L = 50
-- `MAIN_COLORS`: L = 60, 50, 40, 75, 35, 85 (Purple, Red, Blue, Orange, Green, Light blue)
-- `PURPLE_PINKS`: L = 50, 60, 75, 80
-- `ORANGE_YELLOWS`: L = 65, 75, 85, 90, 95
-- `RED_BROWNS`: L = 20, 50
-- `GRAYS`: L = 45, 70
-
-When adding or modifying colors, keep L values distinct within a set and round to the nearest 5 — the three parallel lists (`*`, `*_RGB`, `*_LAB`) must stay index-aligned and consistent.
+When changing colors: edit `COLORS` only, rerun `palette_check.py` to confirm the weakest pair hasn't dropped, regenerate `TONES` with `generate_tones.py`, then rerun `palette_check.py` to refresh the previews.

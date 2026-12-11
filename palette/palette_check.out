@@ -1,0 +1,36 @@
+===== COLORS (= TONES line colors)
+Per color
+  lavender   #a27bbb  L*= 57.5  C*= 38.9  h=  314  contrast vs white=3.45
+  forest     #33562a  L*= 33.0  C*= 31.1  h=  136  contrast vs white=8.38
+  apricot    #f79747  L*= 71.1  C*= 63.1  h=   62  contrast vs white=2.22
+  raspberry  #b74275  L*= 46.0  C*= 52.0  h=  356  contrast vs white=5.19
+  midnight   #052349  L*= 13.9  C*= 27.4  h=  283  contrast vs white=15.64
+
+Pairs (CIEDE2000; weakest first)
+  forest vs midnight      worst= 14.0  normal= 39.2  deutan= 41.3  protan= 41.8  tritan= 14.0  dL*= 19.1
+  lavender vs raspberry   worst= 17.9  normal= 20.5  deutan= 22.7  protan= 17.9  tritan= 21.6  dL*= 11.5
+  raspberry vs midnight   worst= 19.0  normal= 38.5  deutan= 35.8  protan= 19.0  tritan= 46.5  dL*= 32.1
+  forest vs raspberry     worst= 20.0  normal= 57.0  deutan= 20.0  protan= 33.4  tritan= 35.7  dL*= 13.0
+  lavender vs apricot     worst= 21.0  normal= 44.2  deutan= 52.9  protan= 52.1  tritan= 21.0  dL*= 13.6
+  apricot vs raspberry    worst= 22.4  normal= 43.2  deutan= 32.4  protan= 49.1  tritan= 22.4  dL*= 25.1
+  lavender vs forest      worst= 31.0  normal= 45.5  deutan= 44.9  protan= 46.0  tritan= 31.0  dL*= 24.5
+  forest vs apricot       worst= 33.3  normal= 52.9  deutan= 42.5  protan= 33.3  tritan= 50.3  dL*= 38.1
+  lavender vs midnight    worst= 33.8  normal= 38.8  deutan= 37.5  protan= 33.8  tritan= 44.4  dL*= 43.6
+  apricot vs midnight     worst= 64.8  normal= 66.7  deutan= 77.3  protan= 66.8  tritan= 64.8  dL*= 57.2
+
+Best subsets (weakest pair across normal + CVD; larger is better)
+  2 colors:
+     64.8  apricot, midnight
+     33.8  lavender, midnight
+     33.3  forest, apricot
+  3 colors:
+     21.0  lavender, forest, apricot
+     21.0  lavender, apricot, midnight
+     20.0  forest, apricot, raspberry
+  4 colors:
+     17.9  lavender, forest, apricot, raspberry
+     17.9  lavender, apricot, raspberry, midnight
+     14.0  lavender, forest, raspberry, midnight
+
+Saved figures to figures/
+
