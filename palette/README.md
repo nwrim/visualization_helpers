@@ -1,4 +1,4 @@
-This folder holds the color palette I use across my projects. It has five categorical colors (lavender, forest, apricot, raspberry, midnight), each checked for distinguishability in grayscale and for people with color-vision deficiencies. The palette was checked with simulated deuteranopia, protanopia and tritanopia using the [`coloraide`](https://facelessuser.github.io/coloraide/) package, with help from Claude Opus 5.5.
+This folder holds the color palette I use across my projects. It has five categorical colors (lavender, forest, marigold, raspberry, midnight), each checked for distinguishability in grayscale and for people with color-vision deficiencies. The palette was checked with simulated deuteranopia, protanopia and tritanopia using the [`coloraide`](https://facelessuser.github.io/coloraide/) package, with help from Claude Opus 5.5.
 
 # Colors
 
@@ -8,7 +8,7 @@ In `palette.py`, look colors up by name with `COLORS['forest']`, or use the orde
 |---|---|---|---|
 | lavender | `#a27bbb` | 57.5 | 3.45 |
 | forest | `#33562a` | 33.0 | 8.38 |
-| apricot | `#f79747` | 71.1 | 2.22 |
+| marigold | `#f79747` | 71.1 | 2.22 |
 | raspberry | `#b74275` | 46.0 | 5.19 |
 | midnight | `#052349` | 13.9 | 15.64 |
 
@@ -17,7 +17,7 @@ In `palette.py`, look colors up by name with `COLORS['forest']`, or use the orde
 ## Notes
 
 - **The palette is designed for white backgrounds.** All the contrast values above are against white, and the dark colors (midnight, forest) would nearly disappear on a dark background.
-- **Apricot has low contrast against white (2.22:1).** That is below the 3:1 commonly recommended for graphical marks (WCAG 1.4.11). Filled areas such as bars are still easy to see, but thin lines, small markers and bar edges are faint. Use thicker lines, or a darker outline on bars. Lavender (3.45:1) is just above the threshold.
+- **Marigold has low contrast against white (2.22:1).** That is below the 3:1 commonly recommended for graphical marks (WCAG 1.4.11). Filled areas such as bars are still easy to see, but thin lines, small markers and bar edges are faint. Use thicker lines, or a darker outline on bars. Lavender (3.45:1) is just above the threshold.
 - **Forest and midnight are the closest pair under tritanopia** (CIEDE2000 14.0; every other pair is at least 17.9). They become two dark teals that differ mainly in lightness. If you need both in the same plot, add direct labels or different markers / line styles.
 
 # Tones for layered plots

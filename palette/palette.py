@@ -3,7 +3,7 @@
 COLORS = {
     'lavender': '#a27bbb',
     'forest': '#33562a',
-    'apricot': '#f79747',
+    'marigold': '#f79747',
     'raspberry': '#b74275',
     'midnight': '#052349',
 }
@@ -20,7 +20,7 @@ BAND_ALPHA = 0.4
 TONES = {
     'lavender': dict(line='#a27bbb', points='#bb96d1', band='#deaffd', band_fill='#f2dffe'),
     'forest': dict(line='#33562a', points='#5d7d53', band='#87b276', band_fill='#cfe0c8'),
-    'apricot': dict(line='#f79747', points='#ffab63', band='#ffc18c', band_fill='#ffe6d1'),
+    'marigold': dict(line='#f79747', points='#ffab63', band='#ffc18c', band_fill='#ffe6d1'),
     'raspberry': dict(line='#b74275', points='#d56a95', band='#ff91bb', band_fill='#ffd3e4'),
     'midnight': dict(line='#052349', points='#425178', band='#828ec8', band_fill='#cdd2e9'),
 }
